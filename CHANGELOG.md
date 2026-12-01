@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- `--format markdown` for GitHub job summaries and PR comments.
+
 ## 0.1.0
 
 Initial MVP.

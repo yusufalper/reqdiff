@@ -50,7 +50,7 @@ Download a binary for your OS and CPU from the [latest release](https://github.c
 Or install with Go:
 
 ```sh
-go install github.com/yusufalper/reqdiff/cmd/reqdiff@v0.1.0
+go install github.com/yusufalper/reqdiff/cmd/reqdiff@v0.2.0
 ```
 
 To build with Docker or from source, start with a checkout:
@@ -217,6 +217,13 @@ There is no automatic config or `.env` discovery. CLI options override config;
 reqdiff https://staging.example.com/users https://api.example.com/users \
   --left-bearer-env STAGING_TOKEN --right-bearer-env PROD_TOKEN \
   --format json > comparison.json
+```
+
+For a readable GitHub job summary or PR comment, use Markdown:
+
+```sh
+reqdiff https://staging.example.com/users https://api.example.com/users \
+  --format markdown >> "$GITHUB_STEP_SUMMARY"
 ```
 
 | Exit | Meaning |

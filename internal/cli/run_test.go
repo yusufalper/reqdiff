@@ -200,3 +200,11 @@ func TestRunRedactsEncodedCredentials(t *testing.T) {
 		})
 	}
 }
+func TestRunMarkdown(t *testing.T) {
+	a, b := server(t, `{"id":1}`), server(t, `{"id":"1"}`)
+	var out, errout bytes.Buffer
+	code := Run(context.Background(), []string{a.URL, b.URL, "--format", "markdown"}, &out, &errout, noEnv)
+	if code != 1 || errout.Len() != 0 || !strings.Contains(out.String(), "### ❌ reqdiff: different") || !strings.Contains(out.String(), "~ /id: number → string") {
+		t.Fatalf("exit %d stdout %s stderr %s", code, out.String(), errout.String())
+	}
+}

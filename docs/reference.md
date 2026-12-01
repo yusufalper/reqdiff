@@ -14,7 +14,7 @@ of which environment you call staging or production.
 | Flag | Default | Meaning |
 |---|---|---|
 | `--mode` | `structure` | `structure` or `values` |
-| `--format` | `text` | `text` or `json` |
+| `--format` | `text` | `text`, `json`, or `markdown` |
 | `--config` | none | Explicit JSON config file |
 | `--timeout` | `10s` | Total timeout per endpoint, including reading the body |
 | `--max-body-bytes` | `10485760` | Maximum decompressed body size per endpoint |
@@ -106,7 +106,8 @@ A threshold of `150ms` is exceeded by `151ms`, not by `150ms` or by an improveme
 ## Output and errors
 
 Text reports go to stdout on success or differences; operational-error reports
-go to stderr. JSON mode writes one report to stdout, including errors. If the
+go to stderr. JSON and Markdown modes write one report to stdout, including errors.
+Markdown wraps the text report in a fenced `diff` block under a result heading. If the
 output stream itself fails, a short diagnostic goes to stderr and exit is `2`.
 Terminal control characters from external data are escaped.
 

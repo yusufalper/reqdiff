@@ -88,3 +88,18 @@ func TestWriteFailure(t *testing.T) {
 		t.Fatal("lost JSON error")
 	}
 }
+func TestMarkdownFenceSurvivesBackticks(t *testing.T) {
+	r := sample()
+	r.Differences[0].Path = "/a````b"
+	var b bytes.Buffer
+	if err := WriteMarkdown(&b, r, func(s string) string { return s }); err != nil {
+		t.Fatal(err)
+	}
+	out := b.String()
+	if !strings.HasPrefix(out, "### ❌ reqdiff: different\n\n`````diff\n") || !strings.HasSuffix(out, "Result: different\n`````\n") {
+		t.Fatalf("got:\n%s", out)
+	}
+	if WriteMarkdown(brokenWriter{}, sample(), func(s string) string { return s }) == nil {
+		t.Fatal("lost markdown error")
+	}
+}

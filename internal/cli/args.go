@@ -25,7 +25,7 @@ Comparison:
   --ignore-value POINTER           Ignore values, keep presence and type checks
   --compare-header NAME            Response header to compare (default: Content-Type)
   --max-latency-regression 150ms    Fail if the right side is slower by more
-  --format text|json               Default: text
+  --format text|json|markdown      Default: text
   --timeout 10s                    Total timeout per request
   --max-body-bytes 10485760         Maximum decompressed response size
   --config FILE                    Read explicit JSON configuration

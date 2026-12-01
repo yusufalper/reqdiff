@@ -112,8 +112,8 @@ func (o Options) Validate() error {
 	if o.Mode != "structure" && o.Mode != "values" {
 		return errors.New("mode must be structure or values")
 	}
-	if o.Format != "text" && o.Format != "json" {
-		return errors.New("format must be text or json")
+	if o.Format != "text" && o.Format != "json" && o.Format != "markdown" {
+		return errors.New("format must be text, json or markdown")
 	}
 	if o.Timeout <= 0 || o.MaxBodyBytes <= 0 || o.MaxBodyBytes == int64(^uint64(0)>>1) {
 		return errors.New("timeout and body limit must be positive and within range")

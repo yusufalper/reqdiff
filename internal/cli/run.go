@@ -45,9 +45,12 @@ func Run(ctx context.Context, args []string, stdout, stderr io.Writer, lookup fu
 			code = 130
 		}
 		var writeErr error
-		if format == "json" {
+		switch format {
+		case "json":
 			writeErr = report.WriteJSON(stdout, r, redact.String)
-		} else {
+		case "markdown":
+			writeErr = report.WriteMarkdown(stdout, r, redact.String)
+		default:
 			w := stdout
 			if code == 2 || code == 130 {
 				w = stderr
